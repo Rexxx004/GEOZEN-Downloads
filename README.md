@@ -1,5 +1,12 @@
-# GEOZEN Downloads
+# GEOZEN
 
-Official public distribution page for GEOZEN Android beta releases.
+Official website and public distribution repository for the GEOZEN Android application.
 
-Download APK files from the **Releases** section. Source code and signing credentials are not hosted in this repository.
+- Product website: GitHub Pages (enable Pages in repository Settings → Pages; deploy from `main` / root).
+- Android beta downloads: [GitHub Releases](https://github.com/Rexxx004/GEOZEN-Downloads/releases).
+- Terms of Service: `terms/`
+- Privacy Policy: `privacy/`
+
+GEOZEN is currently in beta. Features and compatibility may change between releases. Refer to release notes before installing updates.
+
+Source code and Android signing credentials are not hosted in this repository.
