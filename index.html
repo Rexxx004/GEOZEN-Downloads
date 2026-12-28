@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
 <body>
 <header class="wrap nav"><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 108 108" role="img" aria-label="GEOZEN"><path d="M77 32 A30 30 0 1 0 78 66 L78 55 H59" fill="none" stroke="#E6B85C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 36 L72 54 L48 72 Z" fill="#E6B85C"/><path d="M54 45 L66 54 L54 63 Z" fill="#17130D"/><path d="M77 25 L81 32 L77 39 L73 32 Z" fill="#F3D18A"/></svg><span>GEOZEN</span></a><nav class="navlinks"><a href="#fitur">Fitur</a><a href="#informasi">Info</a><a href="#cara-kerja">Cara pakai</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></nav></header>
 <main>
-<section class="wrap hero"><div><div class="eyebrow">Android · Live streaming toolkit</div><h1>Atur siaran.<br><span>Fokus berkarya.</span></h1><p class="lead">GEOZEN adalah toolkit Android yang dirancang untuk membantu kreator mengelola elemen visual, kontrol, dan kebutuhan pendukung saat melakukan TikTok LIVE.</p><div class="actions"><a class="btn primary" href="#status-perbaikan">Status pengembangan</a><a class="btn secondary" href="#fitur">Jelajahi fitur</a></div><div class="meta" id="release-meta" aria-live="polite">Memeriksa ketersediaan versi beta…</div></div><div class="visual" aria-hidden="true"><svg class="hero-emblem" viewBox="0 0 108 108"><path d="M77 32 A30 30 0 1 0 78 66 L78 55 H59" fill="none" stroke="#E6B85C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 36 L72 54 L48 72 Z" fill="#E6B85C"/><path d="M54 45 L66 54 L54 63 Z" fill="#17130D"/><path d="M77 25 L81 32 L77 39 L73 32 Z" fill="#F3D18A"/></svg><div class="float f1">GEOZEN / LIVE TOOLKIT</div><div class="float f2">VISUAL · CONTROL · AUDIO</div></div></section>
+<section class="wrap hero"><div><div class="eyebrow">Android · Live streaming toolkit</div><h1>Atur siaran.<br><span>Fokus berkarya.</span></h1><p class="lead">GEOZEN adalah toolkit Android yang dirancang untuk membantu kreator mengelola elemen visual, kontrol, dan kebutuhan pendukung saat melakukan TikTok LIVE.</p><div class="actions"><a class="btn primary" id="hero-download-button" href="#status-perbaikan">Memeriksa unduhan…</a><a class="btn secondary" href="#fitur">Jelajahi fitur</a></div><div class="meta" id="release-meta" aria-live="polite">Memeriksa ketersediaan versi beta…</div></div><div class="visual" aria-hidden="true"><svg class="hero-emblem" viewBox="0 0 108 108"><path d="M77 32 A30 30 0 1 0 78 66 L78 55 H59" fill="none" stroke="#E6B85C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 36 L72 54 L48 72 Z" fill="#E6B85C"/><path d="M54 45 L66 54 L54 63 Z" fill="#17130D"/><path d="M77 25 L81 32 L77 39 L73 32 Z" fill="#F3D18A"/></svg><div class="float f1">GEOZEN / LIVE TOOLKIT</div><div class="float f2">VISUAL · CONTROL · AUDIO</div></div></section>
 <section class="section"><div class="wrap"><div class="eyebrow">Tentang GEOZEN</div><h2>Kontrol siaran dari satu aplikasi.</h2><p class="intro">GEOZEN dikembangkan sebagai pendamping siaran langsung berbasis Android. Pengembangan dilakukan bertahap; fitur dan kestabilan dapat berubah selama masa beta.</p></div></section>
 <section class="section" id="informasi"><div class="wrap"><div class="eyebrow">Pusat informasi</div><h2>Info dan status GEOZEN.</h2><p class="intro">Pengumuman penting, gangguan layanan, pemeliharaan, dan informasi pembaruan resmi ditampilkan di sini.</p><div class="announcement-list" id="announcement-list"><div class="announcement-empty">Memuat informasi terbaru…</div></div></div></section>
 <section class="section" id="fitur"><div class="wrap"><div class="eyebrow">Fitur aplikasi</div><h2>Dirancang untuk workflow LIVE.</h2><p class="intro">Berikut area fitur utama GEOZEN. Ketersediaan dan perilaku setiap fitur masih dapat berubah mengikuti versi beta yang terpasang.</p><div class="grid">
@@ -42,6 +42,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
   const downloadDesc=document.getElementById('download-description');
   const version=document.getElementById('release-version');
   const button=document.getElementById('download-button');
+  const heroButton=document.getElementById('hero-download-button');
   const status=document.getElementById('download-status');
   try{
     const response=await fetch('https://api.github.com/repos/'+repo+'/releases?per_page=20',{headers:{'Accept':'application/vnd.github+json'}});
@@ -50,6 +51,8 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     const release=releases.find(r=>r.prerelease && !r.draft && (r.assets||[]).some(a=>a.name.toLowerCase().endsWith('.apk')));
     if(!release){
       meta.textContent='Aplikasi belum tersedia untuk diunduh · Menunggu rilis beta';
+      heroButton.textContent='Status pengembangan';
+      heroButton.href='#status-perbaikan';
       title.textContent='Rilis beta belum tersedia.';
       desc.textContent='GEOZEN masih menyiapkan build beta yang dapat diunduh secara publik.';
       notice.textContent='Tautan unduhan akan muncul otomatis setelah rilis beta resmi dipublikasikan.';
@@ -69,9 +72,13 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     version.textContent=release.tag_name+(date?' · '+date:'');
     button.href=apk.browser_download_url;
     button.hidden=false;
+    heroButton.textContent='Download GEOZEN Beta';
+    heroButton.href=apk.browser_download_url;
     status.textContent='Beta tersedia';
   }catch(error){
     meta.textContent='Status unduhan sementara tidak dapat diperiksa';
+    heroButton.textContent='Cek status unduhan';
+    heroButton.href='#status-perbaikan';
     title.textContent='Status rilis belum dapat dimuat.';
     desc.textContent='Koneksi ke daftar rilis GitHub sedang tidak tersedia. Coba muat ulang halaman beberapa saat lagi.';
     notice.textContent='Status ini bukan konfirmasi bahwa APK tidak tersedia.';
