@@ -48,7 +48,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     const response=await fetch('https://api.github.com/repos/'+repo+'/releases?per_page=20',{headers:{'Accept':'application/vnd.github+json'}});
     if(!response.ok) throw new Error('GitHub Releases tidak dapat diakses');
     const releases=await response.json();
-    const release=releases.find(r=>r.prerelease && !r.draft && (r.assets||[]).some(a=>a.name.toLowerCase().endsWith('.apk')));
+    const release=releases.filter(r=>r.prerelease && !r.draft && (r.assets||[]).some(a=>a.name.toLowerCase().endsWith('.apk'))).sort((a,b)=>new Date(b.published_at||b.created_at||0)-new Date(a.published_at||a.created_at||0))[0];
     if(!release){
       meta.textContent='Aplikasi belum tersedia untuk diunduh · Menunggu rilis beta';
       heroButton.textContent='Status pengembangan';
@@ -63,13 +63,14 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     }
     const apk=release.assets.find(a=>a.name.toLowerCase().endsWith('.apk'));
     const date=release.published_at?new Date(release.published_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
-    meta.textContent='Beta tersedia · '+release.tag_name;
+    const displayVersion=(release.name||release.tag_name).replace(/^GEOZEN\\s*/i,'');
+    meta.textContent='Beta tersedia · '+displayVersion;
     title.textContent='GEOZEN beta tersedia.';
     desc.textContent='Versi beta terbaru sudah dipublikasikan dan dapat diunduh melalui tautan resmi.';
-    notice.textContent='Rilis '+release.tag_name+(date?' · '+date:'')+'. Pastikan Anda memahami bahwa ini masih versi beta dan beberapa fitur dapat terus disempurnakan.';
+    notice.textContent='Rilis '+displayVersion+(date?' · '+date:'')+'. Pastikan Anda memahami bahwa ini masih versi beta dan beberapa fitur dapat terus disempurnakan.';
     downloadTitle.textContent='Download GEOZEN Beta.';
     downloadDesc.textContent='Unduh APK beta terbaru dari rilis resmi GEOZEN.';
-    version.textContent=release.tag_name+(date?' · '+date:'');
+    version.textContent=displayVersion+(date?' · '+date:'');
     button.href=apk.browser_download_url;
     button.hidden=false;
     heroButton.textContent='Download GEOZEN Beta';
