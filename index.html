@@ -77,15 +77,24 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     heroButton.href=apk.browser_download_url;
     status.textContent='Beta tersedia';
   }catch(error){
-    meta.textContent='Status unduhan sementara tidak dapat diperiksa';
-    heroButton.textContent='Cek status unduhan';
-    heroButton.href='#status-perbaikan';
-    title.textContent='Status rilis belum dapat dimuat.';
-    desc.textContent='Koneksi ke daftar rilis GitHub sedang tidak tersedia. Coba muat ulang halaman beberapa saat lagi.';
-    notice.textContent='Status ini bukan konfirmasi bahwa APK tidak tersedia.';
-    downloadTitle.textContent='Unduhan belum dapat diperiksa.';
-    downloadDesc.textContent='Coba muat ulang halaman untuk memeriksa rilis beta terbaru.';
-    status.textContent='Tidak terhubung';
+    // Public fallback for the latest verified release. The live GitHub API remains the primary source.
+    const fallbackName='GEOZEN v0.1.0-beta.5';
+    const fallbackTag='v0.1.0-beta.5';
+    const fallbackUrl='https://github.com/Rexxx004/GEOZEN-Downloads/releases/download/v0.1.0-beta.5/app-release.apk';
+    const fallbackRelease='https://github.com/Rexxx004/GEOZEN-Downloads/releases/tag/v0.1.0-beta.5';
+    meta.textContent='Beta tersedia · '+fallbackName.replace(/^GEOZEN\\s*/i,'')+' (info rilis tersimpan)';
+    heroButton.textContent='Download GEOZEN Beta';
+    heroButton.href=fallbackUrl;
+    title.textContent='GEOZEN beta tersedia.';
+    desc.textContent='Koneksi pemeriksaan otomatis sedang bermasalah. Rilis publik terakhir yang sudah diverifikasi tetap tersedia.';
+    notice.textContent=fallbackName+' · Jika unduhan langsung gagal, buka halaman rilis resmi.';
+    downloadTitle.textContent='Download GEOZEN Beta.';
+    downloadDesc.textContent='Unduh APK rilis publik terakhir yang sudah diverifikasi.';
+    version.textContent=fallbackTag+' · '+fallbackRelease;
+    button.href=fallbackUrl;
+    button.hidden=false;
+    button.textContent='Download GEOZEN Beta';
+    status.textContent='Beta tersedia';
   }
 })();
 </script>
