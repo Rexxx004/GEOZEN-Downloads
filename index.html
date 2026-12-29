@@ -29,7 +29,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
 <section class="section" id="cara-kerja"><div class="wrap"><div class="eyebrow">Ketersediaan aplikasi</div><h2 id="availability-title">Memeriksa rilis GEOZEN…</h2><p class="intro" id="availability-description">Halaman ini memeriksa rilis beta terbaru secara otomatis.</p><div class="notice" id="release-notice">Status unduhan akan diperbarui berdasarkan rilis resmi di GitHub.</div></div></section>
 <section class="section" id="status-perbaikan"><div class="wrap download"><div><div class="eyebrow">GEOZEN Android</div><h2 id="download-title">Memeriksa ketersediaan beta…</h2><p id="download-description">Menghubungkan ke daftar rilis resmi GEOZEN.</p><p class="meta" id="release-version"></p></div><a class="btn primary" id="download-button" href="https://github.com/Rexxx004/GEOZEN-Downloads/releases" hidden>Download GEOZEN Beta</a><span class="status" id="download-status">Memeriksa</span></div></section>
 </main>
-<footer class="footer"><div class="wrap footrow"><span>© 2026 GEOZEN. Android live streaming toolkit.</span><div class="footlinks"><a href="terms/">Terms of Service</a><a href="privacy/">Privacy Policy</a><a href="https://github.com/Rexxx004/GEOZEN-Downloads/releases">Releases</a></div></div></footer>
+<footer class="footer"><div class="wrap footrow"><span>© 2026 GEOZEN. Android live streaming toolkit.</span><div class="footlinks"><a href="terms/">Terms of Service</a><a href="privacy/">Privacy Policy</a><a href="#status-perbaikan">Status Beta</a></div></div></footer>
 
 <script>
 (async function(){
@@ -44,6 +44,27 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
   const button=document.getElementById('download-button');
   const heroButton=document.getElementById('hero-download-button');
   const status=document.getElementById('download-status');
+
+  // Temporary maintenance mode: keep release assets intact, but disable public Beta downloads.
+  const maintenanceMode=true;
+  if(maintenanceMode){
+    meta.textContent='Beta sementara tidak tersedia · Perbaikan mayor berlangsung';
+    heroButton.textContent='Perbaikan sedang berlangsung';
+    heroButton.href='#status-perbaikan';
+    title.textContent='GEOZEN sedang menjalani perbaikan mayor.';
+    desc.textContent='Kami sedang memperbaiki bug penting, meningkatkan stabilitas, dan mengoptimalkan performa sebelum Beta dibuka kembali.';
+    notice.textContent='Download Beta sementara dinonaktifkan selama proses perbaikan dan pengujian. Tidak ada tanggal rilis baru yang ditetapkan.';
+    downloadTitle.textContent='Download Beta sementara dinonaktifkan.';
+    downloadDesc.textContent='GEOZEN sedang menjalani perbaikan bug mayor dan optimalisasi sistem. APK akan tersedia kembali setelah pengujian selesai.';
+    version.textContent='Status: pemeliharaan dan pengujian';
+    button.hidden=true;
+    button.removeAttribute('href');
+    status.textContent='Perbaikan mayor';
+    status.style.color='#f3d18a';
+    status.style.borderColor='#80652f';
+    return;
+  }
+
   try{
     const response=await fetch('https://api.github.com/repos/'+repo+'/releases?per_page=20',{headers:{'Accept':'application/vnd.github+json'}});
     if(!response.ok) throw new Error('GitHub Releases tidak dapat diakses');
