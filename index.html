@@ -19,11 +19,12 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
 .announcement-list{display:grid;gap:12px;margin-top:24px}.announcement-item{padding:18px 20px;background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:12px}.announcement-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.announcement-item h3{margin:9px 0 5px;font-size:17px}.announcement-item p{margin:0;color:var(--muted);font-size:14px;white-space:pre-wrap}.announcement-date{font-size:12px;color:var(--muted)}.announcement-empty{padding:18px 20px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:14px}</style>
 </head>
 <body>
-<header class="wrap nav"><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 108 108" role="img" aria-label="GEOZIVA"><path d="M77 32 A30 30 0 1 0 78 66 L78 55 H59" fill="none" stroke="#E6B85C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 36 L72 54 L48 72 Z" fill="#E6B85C"/><path d="M54 45 L66 54 L54 63 Z" fill="#17130D"/><path d="M77 25 L81 32 L77 39 L73 32 Z" fill="#F3D18A"/></svg><span>GEOZIVA</span></a><nav class="navlinks"><a href="#fitur">Fitur</a><a href="#informasi">Info</a><a href="#cara-kerja">Cara pakai</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></nav></header>
+<header class="wrap nav"><a class="brand" href="./"><svg class="brand-mark" viewBox="0 0 108 108" role="img" aria-label="GEOZIVA"><path d="M77 32 A30 30 0 1 0 78 66 L78 55 H59" fill="none" stroke="#E6B85C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 36 L72 54 L48 72 Z" fill="#E6B85C"/><path d="M54 45 L66 54 L54 63 Z" fill="#17130D"/><path d="M77 25 L81 32 L77 39 L73 32 Z" fill="#F3D18A"/></svg><span>GEOZIVA</span></a><nav class="navlinks"><a href="#fitur">Fitur</a><a href="#informasi">Info</a><a href="#perubahan">Perubahan</a><a href="#cara-kerja">Cara pakai</a><a href="terms/">Terms</a><a href="privacy/">Privacy</a></nav></header>
 <main>
 <section class="wrap hero"><div><div class="eyebrow">Android · Live streaming toolkit</div><p class="meta">Spawn the Game. Command the Stream.</p><h1>Atur siaran.<br><span>Fokus berkarya.</span></h1><p class="lead">GEOZIVA adalah toolkit Android yang dirancang untuk membantu kreator mengelola elemen visual, kontrol, dan kebutuhan pendukung saat melakukan TikTok LIVE.</p><div class="actions"><a class="btn primary" id="hero-download-button" href="#status-perbaikan">Memeriksa unduhan…</a><a class="btn secondary" href="#fitur">Jelajahi fitur</a></div><div class="meta" id="release-meta" aria-live="polite">Memeriksa ketersediaan versi beta…</div></div><div class="visual" aria-hidden="true"><svg class="hero-emblem" viewBox="0 0 108 108"><path d="M77 32 A30 30 0 1 0 78 66 L78 55 H59" fill="none" stroke="#E6B85C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 36 L72 54 L48 72 Z" fill="#E6B85C"/><path d="M54 45 L66 54 L54 63 Z" fill="#17130D"/><path d="M77 25 L81 32 L77 39 L73 32 Z" fill="#F3D18A"/></svg><div class="float f1">GEOZIVA / LIVE TOOLKIT</div><div class="float f2">VISUAL · CONTROL · AUDIO</div></div></section>
 <section class="section"><div class="wrap"><div class="eyebrow">Tentang GEOZIVA</div><h2>Kontrol siaran dari satu aplikasi.</h2><p class="intro">GEOZIVA dikembangkan sebagai pendamping siaran langsung berbasis Android. Pengembangan dilakukan bertahap; fitur dan kestabilan dapat berubah selama masa beta.</p></div></section>
 <section class="section" id="informasi"><div class="wrap"><div class="eyebrow">Pusat informasi</div><h2>Info dan status GEOZIVA.</h2><p class="intro">Pengumuman penting, gangguan layanan, pemeliharaan, dan informasi pembaruan resmi ditampilkan di sini.</p><div class="announcement-list" id="announcement-list"><div class="announcement-empty">Memuat informasi terbaru…</div></div></div></section>
+<section class="section" id="perubahan"><div class="wrap"><div class="eyebrow">Catatan rilis</div><h2>Perubahan versi terbaru.</h2><p class="intro" id="changelog-intro">Catatan perubahan akan dimuat dari rilis resmi GEOZIVA.</p><div class="announcement-list" id="changelog-list"><div class="announcement-empty">Memuat catatan perubahan…</div></div></div></section>
 <section class="section" id="fitur"><div class="wrap"><div class="eyebrow">Fitur aplikasi</div><h2>Dirancang untuk workflow LIVE.</h2><p class="intro">Berikut area fitur utama GEOZIVA. Ketersediaan dan perilaku setiap fitur masih dapat berubah mengikuti versi beta yang terpasang.</p><div class="grid">
 <article class="card"><div class="num">01 / ACCOUNT</div><h3>Koneksi akun TikTok</h3><p>Alur masuk menggunakan TikTok Login Kit untuk menghubungkan akun dan menampilkan informasi akun yang diizinkan pengguna.</p><span class="status">Beta</span></article>
 <article class="card"><div class="num">02 / OVERLAY</div><h3>Overlay Editor</h3><p>Ruang untuk menyusun elemen visual siaran, mengatur posisi layer, dan menyiapkan tampilan overlay.</p><span class="status">Dalam pengembangan</span></article>
@@ -51,8 +52,8 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
   const heroButton=document.getElementById('hero-download-button');
   const status=document.getElementById('download-status');
 
-  // Temporary maintenance mode: keep release assets intact, but disable public Beta downloads.
-  const maintenanceMode=true;
+  // Beta downloads are enabled; release availability is checked against GitHub Releases.
+  const maintenanceMode=false;
   if(maintenanceMode){
     meta.textContent='Beta sementara tidak tersedia · Perbaikan mayor berlangsung';
     heroButton.textContent='Perbaikan sedang berlangsung';
@@ -91,6 +92,12 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     const apk=release.assets.find(a=>a.name.toLowerCase().endsWith('.apk'));
     const date=release.published_at?new Date(release.published_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
     const displayVersion=(release.name||release.tag_name).replace(/^(?:GEOZEN|GEOZIVA)\\s*/i,'');
+    const changelogRoot=document.getElementById('changelog-list');
+    const changelogIntro=document.getElementById('changelog-intro');
+    changelogIntro.textContent='Catatan perubahan untuk '+displayVersion+'.';
+    changelogRoot.replaceChildren();
+    const changelogLines=(release.body||'Catatan perubahan belum ditambahkan pada rilis ini.').split(/\\r?\\n/).map(line=>line.trim()).filter(line=>line && !/^\\*\\*Full Changelog\\*\\*/i.test(line));
+    changelogLines.forEach(line=>{const item=document.createElement('article');item.className='announcement-item';const p=document.createElement('p');p.textContent=line.replace(/^[-•]\\s*/, '').replace(/^\\*\\*(.*?)\\*\\*$/, '$1');item.append(p);changelogRoot.append(item);});
     meta.textContent='Beta tersedia · '+displayVersion;
     title.textContent='GEOZIVA beta tersedia.';
     desc.textContent='Versi beta terbaru sudah dipublikasikan dan dapat diunduh melalui tautan resmi.';
@@ -105,10 +112,10 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     status.textContent='Beta tersedia';
   }catch(error){
     // Public fallback for the latest verified release. The live GitHub API remains the primary source.
-    const fallbackName='GEOZIVA v0.1.0-beta.5';
-    const fallbackTag='v0.1.0-beta.5';
-    const fallbackUrl='https://github.com/Rexxx004/GEOZIVA-Downloads/releases/download/v0.1.0-beta.5/app-release.apk';
-    const fallbackRelease='https://github.com/Rexxx004/GEOZIVA-Downloads/releases/tag/v0.1.0-beta.5';
+    const fallbackName='GEOZIVA v0.1.0-beta.6';
+    const fallbackTag='beta-0.1.0-beta.6';
+    const fallbackUrl='https://github.com/Rexxx004/GEOZIVA-Downloads/releases/download/beta-0.1.0-beta.6/app-release.apk';
+    const fallbackRelease='https://github.com/Rexxx004/GEOZIVA-Downloads/releases/tag/beta-0.1.0-beta.6';
     meta.textContent='Beta tersedia · '+fallbackName.replace(/^GEOZIVA\\s*/i,'')+' (info rilis tersimpan)';
     heroButton.textContent='Download GEOZIVA Beta';
     heroButton.href=fallbackUrl;
@@ -122,6 +129,13 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     button.hidden=false;
     button.textContent='Download GEOZIVA Beta';
     status.textContent='Beta tersedia';
+    const changelogRoot=document.getElementById('changelog-list');
+    const changelogIntro=document.getElementById('changelog-intro');
+    changelogIntro.textContent='Rilis publik terakhir yang tersimpan: '+fallbackName+'.';
+    changelogRoot.replaceChildren();
+    const item=document.createElement('article');item.className='announcement-item';
+    const p=document.createElement('p');p.textContent='• Penambahan pemberitahuan update aplikasi. • Menampilkan nomor versi dan ringkasan perubahan sebelum update. • Konfirmasi setelah aplikasi berhasil diperbarui. • Penyempurnaan tampilan panel glass pada mode terang dan gelap. • Perbaikan elemen latar UI.';
+    item.append(p);changelogRoot.append(item);
   }
 })();
 </script>
