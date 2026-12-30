@@ -1,13 +1,13 @@
 {
-  "updated_at": "2026-12-29T13:00:00.000Z",
+  "updated_at": "2026-12-30T00:00:00.000Z",
   "announcements": [
     {
-      "id": "geozen-major-maintenance-2026-12-29",
-      "type": "maintenance",
+      "id": "geoziva-beta-downloads-restored-2026-12-30",
+      "type": "update",
       "active": true,
-      "title": "GEOZIVA sedang menjalani perbaikan bug mayor",
-      "message": "Kami sedang melakukan perbaikan bug penting, peningkatan stabilitas, dan optimalisasi sistem. Fokus pengerjaan mencakup Live Streaming Engine, Audio Mixer, TikTok LIVE Listener, Song Request, Overlay Editor, Floating Monitor, serta keandalan backend. Download Beta sementara dinonaktifkan selama proses perbaikan dan pengujian. Versi Beta akan tersedia kembali setelah dinyatakan siap. Belum ada tanggal rilis baru yang ditetapkan.",
-      "updated_at": "2026-12-29T13:00:00.000Z"
+      "title": "Unduhan Beta GEOZIVA kembali tersedia",
+      "message": "Halaman unduhan sudah diaktifkan kembali. Versi beta terbaru akan ditampilkan otomatis setelah rilis resmi dipublikasikan. Baca bagian Perubahan untuk melihat catatan pembaruan versi.",
+      "updated_at": "2026-12-30T00:00:00.000Z"
     }
   ]
 }
