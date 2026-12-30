@@ -91,13 +91,13 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     }
     const apk=release.assets.find(a=>a.name.toLowerCase().endsWith('.apk'));
     const date=release.published_at?new Date(release.published_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
-    const displayVersion=(release.name||release.tag_name).replace(/^(?:GEOZEN|GEOZIVA)\\s*/i,'');
+    const displayVersion=(release.name||release.tag_name).replace(/^(?:GEOZEN|GEOZIVA)\s*/i,'');
     const changelogRoot=document.getElementById('changelog-list');
     const changelogIntro=document.getElementById('changelog-intro');
     changelogIntro.textContent='Catatan perubahan untuk '+displayVersion+'.';
     changelogRoot.replaceChildren();
-    const changelogLines=(release.body||'Catatan perubahan belum ditambahkan pada rilis ini.').split(/\\r?\\n/).map(line=>line.trim()).filter(line=>line && !/^\\*\\*Full Changelog\\*\\*/i.test(line));
-    changelogLines.forEach(line=>{const item=document.createElement('article');item.className='announcement-item';const p=document.createElement('p');p.textContent=line.replace(/^[-•]\\s*/, '').replace(/^\\*\\*(.*?)\\*\\*$/, '$1');item.append(p);changelogRoot.append(item);});
+    const changelogLines=(release.body||'Catatan perubahan belum ditambahkan pada rilis ini.').split(/\r?\n/).map(line=>line.trim()).filter(line=>line && !/^\\*\\*Full Changelog\\*\\*/i.test(line));
+    changelogLines.forEach(line=>{const item=document.createElement('article');item.className='announcement-item';const p=document.createElement('p');p.textContent=line.replace(/^[-•]\s*/, '').replace(/^\\*\\*(.*?)\\*\\*$/, '$1');item.append(p);changelogRoot.append(item);});
     meta.textContent='Beta tersedia · '+displayVersion;
     title.textContent='GEOZIVA beta tersedia.';
     desc.textContent='Versi beta terbaru sudah dipublikasikan dan dapat diunduh melalui tautan resmi.';
@@ -116,7 +116,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     const fallbackTag='beta-0.1.0-beta.6';
     const fallbackUrl='https://github.com/Rexxx004/GEOZIVA-Downloads/releases/download/beta-0.1.0-beta.6/app-release.apk';
     const fallbackRelease='https://github.com/Rexxx004/GEOZIVA-Downloads/releases/tag/beta-0.1.0-beta.6';
-    meta.textContent='Beta tersedia · '+fallbackName.replace(/^GEOZIVA\\s*/i,'')+' (info rilis tersimpan)';
+    meta.textContent='Beta tersedia · '+fallbackName.replace(/^GEOZIVA\s*/i,'')+' (info rilis tersimpan)';
     heroButton.textContent='Download GEOZIVA Beta';
     heroButton.href=fallbackUrl;
     title.textContent='GEOZIVA beta tersedia.';
