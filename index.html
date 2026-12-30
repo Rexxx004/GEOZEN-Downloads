@@ -33,13 +33,13 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
 <article class="card"><div class="num">06 / CAPTURE</div><h3>Screen &amp; Game Capture</h3><p>Rencana integrasi tangkapan layar sebagai sumber visual, termasuk pengaturan ukuran dan area tampilan.</p><span class="status">Dalam pengembangan</span></article>
 </div><div class="notice">Catatan beta: GEOZIVA masih diuji. Jangan menganggap seluruh fitur di atas sudah stabil atau tersedia penuh pada setiap build. Ikuti catatan rilis untuk mengetahui perubahan versi.</div></div></section>
 <section class="section" id="cara-kerja"><div class="wrap"><div class="eyebrow">Ketersediaan aplikasi</div><h2 id="availability-title">Memeriksa rilis GEOZIVA…</h2><p class="intro" id="availability-description">Halaman ini memeriksa rilis beta terbaru secara otomatis.</p><div class="notice" id="release-notice">Status unduhan akan diperbarui berdasarkan rilis resmi di GitHub.</div></div></section>
-<section class="section" id="status-perbaikan"><div class="wrap download"><div><div class="eyebrow">GEOZIVA Android</div><h2 id="download-title">Memeriksa ketersediaan beta…</h2><p id="download-description">Menghubungkan ke daftar rilis resmi GEOZIVA.</p><p class="meta" id="release-version"></p></div><a class="btn primary" id="download-button" href="https://github.com/Rexxx004/GEOZEN-Downloads/releases" hidden>Download GEOZIVA Beta</a><span class="status" id="download-status">Memeriksa</span></div></section>
+<section class="section" id="status-perbaikan"><div class="wrap download"><div><div class="eyebrow">GEOZIVA Android</div><h2 id="download-title">Memeriksa ketersediaan beta…</h2><p id="download-description">Menghubungkan ke daftar rilis resmi GEOZIVA.</p><p class="meta" id="release-version"></p></div><a class="btn primary" id="download-button" href="https://github.com/Rexxx004/GEOZIVA-Downloads/releases" hidden>Download GEOZIVA Beta</a><span class="status" id="download-status">Memeriksa</span></div></section>
 </main>
 <footer class="footer"><div class="wrap footrow"><span>© 2026 GEOZIVA. Android live streaming toolkit.</span><div class="footlinks"><a href="terms/">Terms of Service</a><a href="privacy/">Privacy Policy</a><a href="#status-perbaikan">Status Beta</a></div></div></footer>
 
 <script>
 (async function(){
-  const repo='Rexxx004/GEOZEN-Downloads';
+  const repo='Rexxx004/GEOZIVA-Downloads';
   const meta=document.getElementById('release-meta');
   const title=document.getElementById('availability-title');
   const desc=document.getElementById('availability-description');
@@ -107,8 +107,8 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     // Public fallback for the latest verified release. The live GitHub API remains the primary source.
     const fallbackName='GEOZIVA v0.1.0-beta.5';
     const fallbackTag='v0.1.0-beta.5';
-    const fallbackUrl='https://github.com/Rexxx004/GEOZEN-Downloads/releases/download/v0.1.0-beta.5/app-release.apk';
-    const fallbackRelease='https://github.com/Rexxx004/GEOZEN-Downloads/releases/tag/v0.1.0-beta.5';
+    const fallbackUrl='https://github.com/Rexxx004/GEOZIVA-Downloads/releases/download/v0.1.0-beta.5/app-release.apk';
+    const fallbackRelease='https://github.com/Rexxx004/GEOZIVA-Downloads/releases/tag/v0.1.0-beta.5';
     meta.textContent='Beta tersedia · '+fallbackName.replace(/^GEOZIVA\\s*/i,'')+' (info rilis tersimpan)';
     heroButton.textContent='Download GEOZIVA Beta';
     heroButton.href=fallbackUrl;
