@@ -5,7 +5,7 @@
 Official website and public distribution repository for the GEOZIVA Android application.
 
 - Product website: GitHub Pages (enable Pages in repository Settings → Pages; deploy from `main` / root).
-- Android beta downloads: [GitHub Releases](https://github.com/Rexxx004/GEOZEN-Downloads/releases).
+- Android beta downloads: [GitHub Releases](https://github.com/Rexxx004/GEOZIVA-Downloads/releases).
 - Terms of Service: `terms/`
 - Privacy Policy: `privacy/`
 
