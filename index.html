@@ -90,7 +90,7 @@ a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));m
     }
     const apk=release.assets.find(a=>a.name.toLowerCase().endsWith('.apk'));
     const date=release.published_at?new Date(release.published_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
-    const displayVersion=(release.name||release.tag_name).replace(/^GEOZIVA\\s*/i,'');
+    const displayVersion=(release.name||release.tag_name).replace(/^(?:GEOZEN|GEOZIVA)\\s*/i,'');
     meta.textContent='Beta tersedia · '+displayVersion;
     title.textContent='GEOZIVA beta tersedia.';
     desc.textContent='Versi beta terbaru sudah dipublikasikan dan dapat diunduh melalui tautan resmi.';
